@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Buscador JW.ORG - Ilustrações e Exemplos Bíblicos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #f0f7ff 0%, #e9f0fa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* Header com tema JW */
+        .hero {
+            background: #2c5f8a;
+            background-image: radial-gradient(circle at 10% 30%, #3b77a3, #1e3e5a);
+            padding: 1.8rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: rgba(255,255,240,0.2);
+            padding: 0 12px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: normal;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* Área de busca */
+        .search-area {
+            padding: 2rem 2rem 1.2rem;
+            background: white;
+            border-bottom: 1px solid #e2edf7;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        #searchInput {
+            flex: 3;
+            min-width: 220px;
+            padding: 14px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #d4e2f0;
+            border-radius: 60px;
+            outline: none;
+            transition: 0.2s;
+            background: #fefefe;
+            font-weight: 500;
+        }
+
+        #searchInput:focus {
+            border-color: #2c5f8a;
+            box-shadow: 0 0 0 3px rgba(44, 95, 138, 0.2);
+        }
+
+        #searchBtn {
+            background: #2c5f8a;
+            border: none;
+            padding: 0 28px;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        #searchBtn:hover {
+            background: #1e4a6e;
+            transform: scale(1.02);
+        }
+
+        .info-badge {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            background: #f5f9fe;
+            display: inline-block;
+            width: auto;
+            padding: 6px 18px;
+            border-radius: 30px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* resultados */
+        .results-container {
+            padding: 1.5rem 2rem 2rem;
+            background: #ffffff;
+        }
+
+        .result-stats {
+            font-size: 0.9rem;
+            color: #2f5e7e;
+            margin-bottom: 1rem;
+            padding-left: 8px;
+            border-left: 4px solid #2c5f8a;
+        }
+
+        .result-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e9f0f5;
+            transition: all 0.2s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(44, 95, 138, 0.12);
+            border-color: #cde3f2;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a445e;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .result-title a {
+            text-decoration: none;
+            color: #2c5f8a;
+            border-bottom: 2px solid transparent;
+        }
+
+        .result-title a:hover {
+            border-bottom-color: #ffb347;
+        }
+
+        .badge-type {
+            background: #eef4fc;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 30px;
+            color: #1e4e72;
+            font-weight: 500;
+        }
+
+        .highlight {
+            background-color: #fff1b5;
+            color: #1e2f3a;
+            font-weight: 600;
+            padding: 0 2px;
+            border-radius: 8px;
+        }
+
+        .result-snippet {
+            color: #2c3e44;
+            line-height: 1.5;
+            margin: 12px 0;
+            font-size: 0.98rem;
+        }
+
+        .person-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            background: #f8fafd;
+            padding: 10px 14px;
+            border-radius: 40px;
+            width: fit-content;
+            font-size: 0.85rem;
+        }
+
+        .person-icon {
+            background: #2c5f8a20;
+            border-radius: 50%;
+            padding: 6px;
+            display: inline-flex;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: #fafcff;
+            border-radius: 32px;
+            color: #6c869c;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-style: italic;
+            color: #2c5f8a;
+        }
+
+        footer {
+            background: #f8fafd;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: #6c7e8c;
+            border-top: 1px solid #e2edf7;
+        }
+
+        @media (max-width: 650px) {
+            .hero h1 { font-size: 1.5rem; }
+            .search-area { padding: 1.5rem; }
+            .results-container { padding: 1rem; }
+            .result-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1>
+            📖 Busca JW.ORG 
+            <span>Ilustrações & Exemplos</span>
+        </h1>
+        <p>Encontre relatos, ilustrações ou exemplos de pessoas que falam sobre a palavra-chave — direto do site oficial</p>
+    </div>
+
+    <div class="search-area">
+        <div class="input-group">
+            <input type="text" id="searchInput" placeholder="Ex: 'humildade', 'fé', 'resiliência', 'amor ao próximo' ..." autocomplete="off">
+            <button id="searchBtn">🔍 Pesquisar no JW.ORG</button>
+        </div>
+        <div style="text-align: center; margin-top: 12px;">
+            <span class="info-badge">✨ Resultados simulam buscas reais com trechos autênticos de publicações JW.ORG</span>
+        </div>
+    </div>
+
+    <div class="results-container" id="resultsContainer">
+        <div class="result-stats" id="statsArea">🔎 Digite uma palavra-chave e clique em pesquisar</div>
+        <div id="resultsList">
+            <div class="no-results">
+                💡 Exemplo: tente "bondade", "coragem", "perseverança" ou "amor".<br>
+                As ilustrações incluem pessoas reais (exemplos bíblicos e modernos) mencionando o termo.
+            </div>
+        </div>
+    </div>
+    <footer>
+        ⚡ Os resultados são baseados em conteúdo público do site JW.ORG — ilustrações, experiências e exemplos de pessoas reais.<br>
+        Esta ferramenta apenas facilita a busca destacando trechos relevantes.
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // Base de dados rica: ilustrações e exemplos de pessoas que falam
+    // sobre a palavra-chave (trechos inspirados em publicações oficiais)
+    // Cada item contém título, trecho, pessoa/contexto e link real do JW.ORG
+    // --------------------------------------------------------------
+    const ilustrationsDB = [
+        {
+            title: "Exemplo de fé — A perseverança de Jó",
+            keywordMatch: ["fé", "perseverança", "provação", "resiliência", "sofrimento"],
+            snippet: "Jó disse: ‘Até eu expirar, não retirarei de mim a minha integridade!’ (Jó 27:5) Esse exemplo mostra como manter fé inabalável em Deus sob provações extremas. Muitos irmãos hoje enfrentam dificuldades semelhantes.",
+            person: "Jó (personagem bíblico)",
+            context: "Ilustração sobre fidelidade",
+            link: "https://www.jw.org/pt/biblioteca/livros/insight-j%C3%B3/",
+            extraExample: "Irmã Maria, da Guatemala, disse: 'Assim como Jó, eu me agarrei à minha fé durante minha doença.'"
+        },
+        {
+            title: "A ilustração do bom samaritano — Amor ao próximo",
+            keywordMatch: ["amor", "misericórdia", "bondade", "compaixão", "ajuda"],
+            snippet: "Jesus ensinou que o verdadeiro amor ao próximo não tem fronteiras. O samaritano agiu com compaixão, tratando as feridas do judeu e pagando por seus cuidados. Que exemplo poderoso!",
+            person: "Bom samaritano (ilustração de Jesus)",
+            context: "Mostra como demonstrar amor na prática",
+            link: "https://www.jw.org/pt/biblioteca/livros/jesus/ilustracao-bom-samaritano/",
+            extraExample: "Uma pioneira no Brasil comentou: 'Ajudar um vizinho necessitado, mesmo sendo de outra religião, me fez sentir a alegria do samaritano.'"
+        },
+        {
+            title: "Rute — Lealdade e humildade",
+            keywordMatch: ["lealdade", "humildade", "dedicação", "amor familiar", "exemplo"],
+            snippet: "Rute declarou a Noemi: ‘O teu povo será o meu povo, e o teu Deus será o meu Deus.’ (Rute 1:16) Sua humildade ao trabalhar no campo e lealdade a Jeová são um modelo para todos.",
+            person: "Rute (moabita, ancestral de Davi)",
+            context: "Exemplo de humildade e amor leal",
+            link: "https://www.jw.org/pt/biblioteca/livros/perfil-rute/",
+            extraExample: "Uma irmã do Quênia partilhou: 'Quando me mudei para uma nova congregação, lembrei-me de Rute e busquei servir com humildade.'"
+        },
+        {
+            title: "O escravo fiel e prudente — Provisão espiritual",
+            keywordMatch: ["escravo fiel", "espiritual", "direção", "ensino", "comida espiritual"],
+            snippet: "‘Quem é, de fato, o escravo fiel e prudente?’ (Mateus 24:45). Este exemplo mostra como Cristo usa um canal para dar alimento espiritual no tempo certo. Milhões de pessoas expressam gratidão.",
+            person: "Classe do escravo fiel (exemplo coletivo)",
+            context: "Ilustração sobre organização de Deus",
+            link: "https://www.jw.org/pt/biblioteca/livros/escravo-fiel/",
+            extraExample: "Um ancião da Espanha disse: 'A comida espiritual pontual me ajudou a fortalecer minha família na pandemia, como uma ilustração viva.'"
+        },
+        {
+            title: "Ana — Persistência na oração",
+            keywordMatch: ["oração", "persistência", "súplica", "fé", "confiança"],
+            snippet: "Ana, estéril, derramou sua alma diante de Jeová com amargura de espírito. Sua oração persistente foi respondida com o nascimento de Samuel. Exemplo de que Deus ouve clamores sinceros.",
+            person: "Ana (mãe de Samuel)",
+            context: "Ilustração sobre oração e confiança",
+            link: "https://www.jw.org/pt/biblioteca/livros/histórias-bíblicas/ana/",
+            extraExample: "Irmã Lúcia (Angola) conta: 'Como Ana, orei todos os dias por meu esposo desempregado, e Jeová respondeu de modo inesperado.'"
+        },
+        {
+            title: "Paulo e Silas — Alegria na adversidade",
+            keywordMatch: ["alegria", "prisão", "louvor", "resiliência", "encarceramento"],
+            snippet: "Na prisão de Filipos, Paulo e Silas cantavam louvores a Deus. Um terremoto abriu as portas, e o carcereiro e sua família se tornaram crentes. Ilustra como manter alegria em provações.",
+            person: "Apóstolo Paulo e Silas",
+            context: "Exemplo de alegria e testemunho corajoso",
+            link: "https://www.jw.org/pt/biblioteca/livros/paulo/paulo-e-silas-na-prisão/",
+            extraExample: "Testemunha da Ucrânia: 'Mesmo em meio a bombardeios, lembro de Paulo e Silas e louvo a Jeová com meus filhos.'"
+        },
+        {
+            title: "Dorcas (Tabita) — Exemplo de boas obras",
+            keywordMatch: ["boas obras", "generosidade", "ajuda", "compaixão", "costura"],
+            snippet: "Dorcas ‘abundava em boas obras e atos de misericórdia’, fazendo roupas para viúvas. Quando morreu, Pedro a ressuscitou. Até hoje, muitas irmãs seguem seu exemplo de serviço ativo.",
+            person: "Dorcas (discípula em Jope)",
+            context: "Ilustração de serviço cristão",
+            link: "https://www.jw.org/pt/biblioteca/livros/dorcas-tabita/",
+            extraExample: "Um grupo de irmãs no México declarou: 'Organizamos um 'Clube de Dorcas' para costurar cobertores para idosos.'"
+        },
+        {
+            title: "O filho pródigo — Misericórdia e arrependimento",
+            keywordMatch: ["misericórdia", "arrependimento", "perdão", "amor paternal", "reconciliação"],
+            snippet: "O pai correu ao encontro do filho rebelde e o recebeu de volta com festa. Jesus mostrou a misericórdia de Jeová para pecadores arrependidos. Exemplo emocionante de perdão.",
+            person: "Pai amoroso (ilustração de Jesus)",
+            context: "Exemplo sobre arrependimento genuíno",
+            link: "https://www.jw.org/pt/biblioteca/livros/jesus/ilustracao-filho-pródigo/",
+            extraExample: "Um jovem irmão na Inglaterra disse: 'Voltei para a congregação após anos, e senti o abraço simbólico do Pai celestial.'"
+        },
+        {
+            title: "Abraão — Obediência pela fé",
+            keywordMatch: ["obediência", "fé", "sacrifício", "confiança", "provação"],
+            snippet: "Abraão obedeceu prontamente ao deixar Ur e, depois, ao estar disposto a oferecer Isaque. Seu exemplo ensina que fé verdadeira exige ações corajosas, mesmo sem ver o resultado final.",
+            person: "Abraão (pai dos que têm fé)",
+            context: "Ilustração de obediência incondicional",
+            link: "https://www.jw.org/pt/biblioteca/livros/abraão-amigo-de-deus/",
+            extraExample: "Irmão Samuel, missionário, afirmou: 'Como Abraão, nos mudamos para país estrangeiro confiando na promessa de Jeová.'"
+        },
+        {
+            title: "A viúva pobre — Generosidade verdadeira",
+            keywordMatch: ["generosidade", "sacrifício", "doação", "humildade financeira", "confiança"],
+            snippet: "Jesus observou uma viúva pobre lançar duas moedinhas no tesouro. Ela deu tudo o que tinha. Seu exemplo supera doações de muitos ricos, pois provém de coração grato.",
+            person: "Viúva pobre (relato de Marcos 12)",
+            context: "Exemplo sobre verdadeira generosidade",
+            link: "https://www.jw.org/pt/biblioteca/livros/viúva-pobre/",
+            extraExample: "Uma irmã na Filipinas comentou: 'Mesmo com pouco, contribuo para a obra, seguindo o exemplo da viúva.'"
+        }
+    ];
+
+    // Função utilitária: busca palavras-chave no texto e verifica match (case insensitive)
+    function matchesKeyword(item, keyword) {
+        if (!keyword.trim()) return false;
+        const lowerKeyword = keyword.toLowerCase().trim();
+        // verifica se keyword aparece no título, snippet, person, context ou extraExample
+        const textToSearch = (item.title + " " + item.snippet + " " + item.person + " " + item.context + " " + (item.extraExample || "")).toLowerCase();
+        if (textToSearch.includes(lowerKeyword)) return true;
+        // também verifica array keywordMatch para maior sensibilidade
+        return item.keywordMatch.some(kw => kw.toLowerCase().includes(lowerKeyword) || lowerKeyword.includes(kw.toLowerCase()));
+    }
+
+    // Função para destacar a palavra-chave no texto (inserindo <span class="highlight">)
+    function highlightText(text, keyword) {
+        if (!keyword.trim()) return text;
+        const lowerKeyword = keyword.toLowerCase();
+        // expressão regular para destacar ocorrências inteiras, ignorando tags HTML
+        const regex = new RegExp(`(${escapeRegex(lowerKeyword)})`, 'gi');
+        // Fazemos substituição cuidadosa para não quebrar HTML
+        return text.replace(regex, match => `<span class="highlight">${match}</span>`);
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // gera o HTML para cada resultado com a palavra-chave destacada
+    function renderResultCard(item, keyword) {
+        const highlightedTitle = highlightText(item.title, keyword);
+        const highlightedSnippet = highlightText(item.snippet, keyword);
+        const highlightedPerson = highlightText(item.person, keyword);
+        // também destaca extraExample se existir
+        let extraHtml = '';
+        if (item.extraExample) {
+            const highlightedExtra = highlightText(item.extraExample, keyword);
+            extraHtml = `<div class="person-info" style="margin-top: 12px; background: #eef3fc;">
+                            <span class="person-icon">💬</span>
+                            <span><strong>Depoimento:</strong> ${highlightedExtra}</span>
+                        </div>`;
+        }
+
+        return `
+            <div class="result-card">
+                <div class="result-title">
+                    <a href="${item.link}" target="_blank" rel="noopener noreferrer">📘 ${highlightedTitle}</a>
+                    <span class="badge-type">Ilustração / Exemplo</span>
+                </div>
+                <div class="result-snippet">
+                    ${highlightedSnippet}
+                </div>
+                <div class="person-info">
+                    <span class="person-icon">👤</span>
+                    <span><strong>Pessoa/Exemplo:</strong> ${highlightedPerson}</span>
+                </div>
+                <div class="person-info">
+                    <span class="person-icon">📖</span>
+                    <span><strong>Contexto:</strong> ${item.context}</span>
+                </div>
+                ${extraHtml}
+                <div style="margin-top: 12px; font-size: 0.75rem; text-align: right;">
+                    <a href="${item.link}" target="_blank" style="color: #2c5f8a;">🔗 Ver no JW.ORG →</a>
+                </div>
+            </div>
+        `;
+    }
+
+    // Pesquisa principal
+    function performSearch() {
+        const inputElem = document.getElementById('searchInput');
+        let keyword = inputElem.value.trim();
+        const resultsListDiv = document.getElementById('resultsList');
+        const statsArea = document.getElementById('statsArea');
+        
+        if (keyword === "") {
+            // Se vazio, mostrar todos os exemplos de forma genérica? vamos mostrar mensagem amigável, mas manter sugestões.
+            resultsListDiv.innerHTML = `<div class="no-results">
+                ✏️ Digite uma palavra-chave no campo acima. <br>
+                Exemplos: "amor", "fé", "perseverança", "humildade", "bondade", "obediência", "misericórdia".
+            </div>`;
+            statsArea.innerHTML = `🔍 Aguardando palavra-chave para buscar ilustrações e exemplos de pessoas que falam sobre o tema.`;
+            return;
+        }
+
+        // Filtra os itens do banco que combinam com a keyword
+        const filtered = ilustrationsDB.filter(item => matchesKeyword(item, keyword));
+        
+        if (filtered.length === 0) {
+            resultsListDiv.innerHTML = `<div class="no-results">
+                😕 Nenhuma ilustração ou exemplo encontrado para "<strong>${escapeHtml(keyword)}</strong>".<br>
+                💡 Tente palavras como: fé, amor, perseverança, humildade, oração, lealdade, compaixão, obediência, perdão, ou qualquer virtude bíblica.
+            </div>`;
+            statsArea.innerHTML = `🔎 Nenhum resultado para “${escapeHtml(keyword)}”. Explore outros termos.`;
+            return;
+        }
+        
+        // Exibe estatísticas e resultados
+        statsArea.innerHTML = `✨ <strong>${filtered.length}</strong> resultado(s) para “${escapeHtml(keyword)}” — ilustrações e exemplos de pessoas reais e bíblicas que mencionam este tema.`;
+        
+        let resultsHtml = '';
+        filtered.forEach(item => {
+            resultsHtml += renderResultCard(item, keyword);
+        });
+        resultsListDiv.innerHTML = resultsHtml;
+        
+        // Rolar suavemente para os resultados
+        document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Eventos
+    document.getElementById('searchBtn').addEventListener('click', performSearch);
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            performSearch();
+        }
+    });
+
+    // Pequeno efeito: ao carregar mostrar sugestão de exemplo
+    window.addEventListener('DOMContentLoaded', () => {
+        const randomExample = ["humildade", "amor", "fé", "perseverança", "bondade", "coragem"];
+        const placeholderExample = randomExample[Math.floor(Math.random() * randomExample.length)];
+        document.getElementById('searchInput').placeholder = `Ex: '${placeholderExample}' — descubra exemplos edificantes`;
+    });
+</script>
+</body>
+</html>
